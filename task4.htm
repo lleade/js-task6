@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Array Manipulation with Input</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 1.5em;
+        margin-top: 30px;
+        margin-bottom: 15px;
+      }
+      .input-section {
+        margin-bottom: 30px;
+      }
+      input[type="number"] {
+        padding: 8px;
+        font-size: 16px;
+        width: 300px;
+        border: 1px solid #ccc;
+      }
+      button {
+        padding: 10px 15px;
+        font-size: 14px;
+        margin: 5px;
+        cursor: pointer;
+        border: 1px solid #999;
+        background-color: #e0e0e0;
+        border-radius: 4px;
+      }
+      button:hover {
+        background-color: #d0d0d0;
+      }
+      .array-display {
+        font-size: 1.2em;
+        margin: 20px 0;
+        padding: 10px;
+        background-color: white;
+        border: 1px solid #ddd;
+      }
+      .operations-section {
+        margin-top: 20px;
+      }
+      .result-section {
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TASK-1 Array Manipulation with Input</h1>
+
+    <div class="input-section">
+      <label>Array-a ədəd daxil edin: </label>
+      <input type="number" id="numberInput" />
+      <button onclick="addToArray()">Əlavə Et</button>
+    </div>
+
+    <h2>Array Vəziyyəti:</h2>
+    <div class="array-display" id="arrayDisplay">[]</div>
+
+    <div class="operations-section">
+      <button onclick="unshiftArray()">Başlanğıcına Əlavə Et (Unshift)</button>
+      <button onclick="shiftArray()">İlk Elementi Sil (Shift)</button>
+      <button onclick="popArray()">Son Elementi Sil (Pop)</button>
+      <button onclick="pushArray()">Sonuna Əlavə Et (Push)</button>
+      <button onclick="spliceArray()">Splice ilə Dəyişiklik Et</button>
+      <button onclick="sliceArray()">Slice ilə Kopyala</button>
+      <button onclick="calculateSum()">Cəm və Ortalama Tap</button>
+    </div>
+    <h2>TASK-2</h2>
+    <h2>Cəm və Ortalama:</h2>
+    <div class="result-section">
+      <p id="sumDisplay"></p>
+    </div>
+
+    <h2>Əməliyyatların Nəticəsi:</h2>
+    <div class="result-section">
+      <p>Array nəticəsi: <span id="resultDisplay">[]</span></p>
+    </div>
+
+    <script>
+      let myArray = [];
+
+      function updateDisplay() {
+        document.getElementById("arrayDisplay").innerHTML = "[" + myArray + "]";
+        document.getElementById("resultDisplay").innerHTML =
+          "[" + myArray + "]";
+      }
+
+      function addToArray() {
+        let input = document.getElementById("numberInput");
+        let value = Number(input.value);
+        myArray.push(value);
+        updateDisplay();
+      }
+
+      function unshiftArray() {
+        let value = prompt(
+          "Array-in əvvəlinə əlavə etmək üçün bir ədəd daxil edin:",
+        );
+        if (value !== null && value !== "") {
+          let num = Number(value);
+          myArray.unshift(num);
+          updateDisplay();
+          alert("Əlavə edildi: " + num + ". Yeni array: [" + myArray + "]");
+        }
+      }
+
+      function shiftArray() {
+        if (myArray.length > 0) {
+          let removed = myArray.shift();
+          updateDisplay();
+          alert(
+            "İlk element silindi: " +
+              removed +
+              ". Yeni array: [" +
+              myArray +
+              "]",
+          );
+        } else {
+          alert("Array boşdur! Silinəcək element yoxdur.");
+        }
+      }
+
+      function popArray() {
+        if (myArray.length > 0) {
+          let removed = myArray.pop();
+          updateDisplay();
+          alert(
+            "Son element silindi: " +
+              removed +
+              ". Yeni array: [" +
+              myArray +
+              "]",
+          );
+        } else {
+          alert("Array boşdur! Silinəcək element yoxdur.");
+        }
+      }
+
+      function pushArray() {
+        let value = prompt(
+          "Array-in sonuna əlavə etmək üçün bir ədəd daxil edin:",
+        );
+        if (value !== null && value !== "") {
+          let num = Number(value);
+          myArray.push(num);
+          updateDisplay();
+          alert("Əlavə edildi: " + num + ". Yeni array: [" + myArray + "]");
+        }
+      }
+
+      function spliceArray() {
+        if (myArray.length === 0) {
+          alert("Array boşdur!");
+        } else {
+          let index = prompt(
+            "Hansi indeksdən başlayaraq dəyişiklik etmək istəyirsiniz? (0-dan " +
+              (myArray.length - 1) +
+              "-ə qədər):",
+          );
+          if (index !== null && index !== "") {
+            let idx = Number(index);
+            if (idx < 0 || idx > myArray.length) {
+              alert("Düzgün indeks daxil edin!");
+            } else {
+              let deleteCount = prompt("Neçə element silinsin?");
+              if (deleteCount !== null && deleteCount !== "") {
+                let delCount = Number(deleteCount);
+                if (delCount < 0) {
+                  alert("Düzgün say daxil edin!");
+                } else {
+                  let newValue = prompt(
+                    "Yeni element əlavə etmək istəyirsinizə daxil edin: (boş buraxsanız heç nə əlavə edilməyəcək)",
+                  );
+
+                  let removed;
+                  if (newValue !== null && newValue !== "") {
+                    let num = Number(newValue);
+                    removed = myArray.splice(idx, delCount, num);
+                  } else {
+                    removed = myArray.splice(idx, delCount);
+                  }
+
+                  updateDisplay();
+                  alert(
+                    "Əməliyyat tamamlandı! Silinən elementlər: [" +
+                      removed +
+                      "]. Yeni array: [" +
+                      myArray +
+                      "]",
+                  );
+                }
+              }
+            }
+          }
+        }
+      }
+
+      function sliceArray() {
+        if (myArray.length === 0) {
+          alert("Array boşdur!");
+        } else {
+          let start = prompt(
+            "Kopyalanacaq hissənin başlanğıc indeksini daxil edin: (0-dan " +
+              (myArray.length - 1) +
+              "-ə qədər)",
+          );
+          if (start !== null && start !== "") {
+            let startIdx = Number(start);
+
+            let end = prompt(
+              "Kopyalanacaq hissənin son indeksini daxil edin: (Boş buraxsanız sonuna qədər kopyalanacaq)",
+            );
+
+            let sliced;
+            if (end !== null && end !== "") {
+              let endIdx = Number(end);
+              sliced = myArray.slice(startIdx, endIdx);
+            } else {
+              sliced = myArray.slice(startIdx);
+            }
+
+            document.getElementById("resultDisplay").innerHTML =
+              "Kopyalanmış array: [" + sliced + "]";
+            alert(
+              "Kopyalama tamamlandı! Orijinal array: [" +
+                myArray +
+                "]. Kopyalanmış hissə: [" +
+                sliced +
+                "]",
+            );
+          }
+        }
+      }
+
+      function calculateSum() {
+        if (myArray.length === 0) {
+          alert("Array boşdur!");
+        } else {
+          let cem = 0;
+          for (let i = 0; i < myArray.length; i++) {
+            cem = cem + myArray[i];
+          }
+          let ortalama = cem / myArray.length;
+          document.getElementById("sumDisplay").innerHTML =
+            "Cəm: " + cem + "<br>Ortalama: " + ortalama;
+          alert("Cəm: " + cem + ". Ortalama: " + ortalama);
+        }
+      }
+
+      updateDisplay();
+    </script>
+  </body>
+</html>
